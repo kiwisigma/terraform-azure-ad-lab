@@ -67,7 +67,7 @@ flowchart TB
 ## Repository Structure
 
 ```
-terraform-azure-course/
+terraform-azure-ad-lab/
 ├── main.tf                     # Resource group
 ├── providers.tf                # Terraform + azurerm provider version pins
 ├── variables.tf                # Input variables (region, VM size, admin creds, RDP CIDR)
@@ -163,12 +163,19 @@ az vm deallocate --name vm-dc-rg-ad-lab --resource-group rg-ad-lab
 
 ## Screenshots
 
-_Add captured evidence of a working deployment here — this is deliberately the last step, after a full run-through:_
+Captured from a full end-to-end deployment:
 
-- `screenshots/architecture-diagram.png` — draw.io export of the architecture above
-- `screenshots/azure-portal.png` — deployed resource group in the Azure Portal
-- `screenshots/ad-users-and-computers.png` — the `LabUsers` OU populated with generated accounts
-- `screenshots/terraform-apply.png` — a clean `terraform apply` run
+**AD DS role installation & domain controller promotion** — running `Install-ADDS.ps1` over RDP; the AD DS Windows feature installs and the server is promoted to the first domain controller of the new `lab.local` forest.
+
+![AD DS installation](screenshots/01-adds-install.png)
+
+**Active Directory Users and Computers — `lab.local`** — the new forest with `DC01` registered under Domain Controllers and the `LabUsers` OU in place.
+
+![Domain controller in ADUC](screenshots/02-domain-controller-aduc.png)
+
+**Bulk-created domain users** — the `LabUsers` OU populated with accounts generated from `users.csv` by `New-LabUsers.ps1`.
+
+![Bulk-created users](screenshots/03-labusers-bulk-created.png)
 
 ## Lessons Learned
 
