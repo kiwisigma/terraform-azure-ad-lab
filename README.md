@@ -177,6 +177,10 @@ Captured from a full end-to-end deployment:
 
 ![Bulk-created users](screenshots/03-labusers-bulk-created.png)
 
+**Server roles verified on the DC** — Server Manager on `DC01` showing the AD DS, DNS, and File & Storage roles installed and healthy after promotion.
+
+![Server Manager roles](screenshots/04-server-manager-roles.png)
+
 ## Lessons Learned
 
 - `Standard_B2s` occasionally returns `SkuNotAvailable` in `eastus` depending on regional capacity; `variables.tf` documents `Standard_D2s_v3` as a fallback SKU.
